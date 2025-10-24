@@ -1,0 +1,1294 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>合江青果菜谱大全</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4ade80',
+            secondary: '#22c55e',
+            neutral: '#f0fdf4',
+            dark: '#166534',
+            user: '#3b82f6'
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .category-active {
+        @apply border-b-2 border-secondary text-secondary;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .favorite-btn {
+        z-index: 10;
+      }
+      .geographic-tag {
+        @apply inline-block bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full ml-2;
+      }
+      .admin-hidden {
+        opacity: 0;
+        height: 10px;
+        overflow: hidden;
+        transition: opacity 0.3s, height 0.3s;
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 5px;
+      }
+      .admin-hidden:hover {
+        opacity: 1;
+        height: auto;
+      }
+      .admin-action-btn {
+        @apply text-xs px-2 py-1 rounded mr-1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-neutral min-h-screen font-sans text-gray-800 pb-20">
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-50 bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-3">
+      <div class="text-center text-xs text-gray-600 mb-2">
+        网页由合江显富橄榄收集制作
+        <!-- 管理员入口 -->
+        <div class="admin-hidden text-center text-xs text-gray-400 py-1">
+          <div id="adminLoginArea">
+            <input type="password" id="adminPassword" placeholder="管理员验证" class="text-xs px-2 py-1 border rounded mb-1">
+            <button id="adminLoginBtn" class="text-xs px-2 py-1 bg-gray-200 rounded">验证</button>
+          </div>
+          <div id="adminFunctions" class="hidden mt-2">
+            <button id="addRecipeBtn" class="admin-action-btn bg-green-100 text-green-800">添加菜谱</button>
+            <button id="refreshDataBtn" class="admin-action-btn bg-blue-100 text-blue-800">刷新数据</button>
+            <button id="adminLogoutBtn" class="admin-action-btn bg-gray-100 text-gray-800">退出</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-between items-center">
+        <h1 class="text-xl font-bold text-dark flex items-center">
+          <i class="fa fa-leaf text-secondary mr-2"></i>
+          <span>合江青果菜谱</span>
+        </h1>
+        <button id="goToDouyinShop" class="bg-[#FE2C55] text-white px-3 py-1.5 rounded-full text-xs font-medium">
+          <i class="fa fa-shopping-cart mr-1"></i>选购
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主横幅 -->
+  <section class="bg-gradient-to-r from-green-500 to-green-700 text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-xl font-bold mb-2">合江青果 <span class="geographic-tag">国家地理标志产品</span></h2>
+      <p class="text-sm mb-3">经典吃法+用户创意：保留原味 &amp; 腌制 &amp; 炖煮全攻略</p>
+      <p class="text-xs mb-4">钙含量226mg/100g（普通青果1.3倍），多酚类物质高出53%，果肉肥厚回甘持久</p>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="nutritionBtn" class="bg-white text-green-700 px-4 py-1.5 rounded-full text-xs font-medium">
+          <i class="fa fa-info-circle mr-1"></i>了解独特价值
+        </button>
+        <button id="xianfuBtn" class="bg-white text-green-700 px-4 py-1.5 rounded-full text-xs font-medium">
+          <i class="fa fa-building mr-1"></i>显富橄榄介绍
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分类导航 -->
+  <section class="py-2 bg-white shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex overflow-x-auto scrollbar-hide space-x-1 pb-1 min-w-max">
+        <button class="category-btn category-active whitespace-nowrap px-3 py-1.5 text-xs font-medium" data-category="all">全部</button>
+        <button class="category-btn whitespace-nowrap px-3 py-1.5 text-xs font-medium text-gray-600" data-category="basic">基础直接吃法</button>
+        <button class="category-btn whitespace-nowrap px-3 py-1.5 text-xs font-medium text-gray-600" data-category="pickled">腌制/蜜饯类</button>
+        <button class="category-btn whitespace-nowrap px-3 py-1.5 text-xs font-medium text-gray-600" data-category="stew">热食炖煮类</button>
+        <button class="category-btn whitespace-nowrap px-3 py-1.5 text-xs font-medium text-gray-600" data-category="drink">饮品调饮类</button>
+        <button class="category-btn whitespace-nowrap px-3 py-1.5 text-xs font-medium text-gray-600" data-category="creative">创意小食类</button>
+        <button class="category-btn whitespace-nowrap px-3 py-1.5 text-xs font-medium text-gray-600" data-category="user">用户推荐类</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新增贴士板块 -->
+  <section class="py-2 px-4">
+    <div class="bg-yellow-50 border border-yellow-100 p-3 rounded-lg text-sm">
+      <div class="flex items-start">
+        <i class="fa fa-info-circle text-yellow-500 mt-0.5 mr-2"></i>
+        <p class="text-gray-700">如果无法接受鲜食青果的味道，建议尝试腌制、炖煮或调饮类做法，能更好地中和酸涩味，突出青果的独特清香与回甘。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 搜索框 -->
+  <section class="py-2 px-4">
+    <div class="relative max-w-md mx-auto">
+      <input type="text" id="recipeSearch" placeholder="搜索菜谱或食材..." class="w-full py-2 px-3 pl-8 rounded-full border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-secondary">
+      <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+    </div>
+  </section>
+
+  <!-- 菜谱列表 -->
+  <section class="py-3">
+    <div class="container mx-auto px-4">
+      <div id="stewTips" class="bg-green-50 border border-green-100 p-3 rounded-lg mb-3 hidden">
+        <h4 class="font-semibold text-green-700 text-sm mb-2 flex items-center">
+          <i class="fa fa-lightbulb-o mr-1"></i>炖煮类通用小贴士
+        </h4>
+        <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+          <li>青果炖煮前建议 “拍裂” 或 “切片”，让营养成分（如钙、多酚）更易溶出；</li>
+          <li>甜汤用黄冰糖调味，比白砂糖更温润；咸汤少盐，突出食材本身鲜味；</li>
+          <li>砂锅炖煮比铁锅更能激发青果的清香，避免金属味影响口感。</li>
+        </ul>
+      </div>
+      
+      <div id="userTips" class="bg-blue-50 border border-blue-100 p-3 rounded-lg mb-3 hidden">
+        <h4 class="font-semibold text-blue-700 text-sm mb-2 flex items-center">
+          <i class="fa fa-pencil-square-o mr-1"></i>用户菜谱提交说明
+        </h4>
+        <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+          <li>内容要求：需包含合江青果的具体使用方法，食材清单清晰，步骤描述详细</li>
+          <li>提交方式：请将菜谱私信发送至店铺抖音号"合江显富橄榄"</li>
+          <li>审核说明：提交后3个工作日内完成审核，通过后将展示在本栏目</li>
+        </ul>
+      </div>
+      
+      <div id="recipeGrid" class="space-y-2 pb-4">
+        <!-- 菜谱将动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部导航 -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 z-40">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-around py-2">
+        <button id="homeBtn" class="flex flex-col items-center text-secondary text-xs w-1/3">
+          <i class="fa fa-home text-lg"></i>
+          <span class="mt-0.5">首页</span>
+        </button>
+        <button id="favoritesBtn" class="flex flex-col items-center text-gray-500 text-xs w-1/3">
+          <i class="fa fa-heart-o text-lg"></i>
+          <span class="mt-0.5">收藏</span>
+        </button>
+        <button id="searchBtn" class="flex flex-col items-center text-gray-500 text-xs w-1/3">
+          <i class="fa fa-search text-lg"></i>
+          <span class="mt-0.5">搜索</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 菜谱详情模态框 -->
+  <div id="recipeModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-50" id="modalOverlay"></div>
+    <div class="relative bg-white rounded-lg max-w-full w-full max-h-[80vh] overflow-y-auto mx-4 mt-10 mb-20">
+      <button id="closeModal" class="absolute top-3 right-3 text-gray-500">
+        <i class="fa fa-times"></i>
+      </button>
+      <div id="recipeDetail" class="p-4 pt-6">
+        <!-- 详情内容动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 营养知识模态框 -->
+  <div id="nutritionModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-50" id="nutritionModalOverlay"></div>
+    <div class="relative bg-white rounded-lg max-w-full w-full max-h-[80vh] overflow-y-auto mx-4 mt-10 mb-20">
+      <button id="closeNutritionModal" class="absolute top-3 right-3 text-gray-500">
+        <i class="fa fa-times"></i>
+      </button>
+      <div class="p-4 pt-6">
+        <h3 class="text-lg font-bold text-dark mb-3">合江青果独特价值</h3>
+        <div class="space-y-3 text-sm">
+          <div>
+            <h4 class="font-semibold text-green-700">地理标志特性</h4>
+            <p class="text-gray-700">产自四川泸州合江县三江汇流区，2013年获国家地理标志保护，百年栽培历史。</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-green-700">核心优势</h4>
+            <ul class="list-disc pl-5 text-gray-700 space-y-1">
+              <li>钙含量226mg/100g，普通青果的1.3倍，钙磷比接近2:1易吸收</li>
+              <li>多酚类物质高出53%，抗氧化能力更强</li>
+              <li>膳食纤维4.2g/100g，促进肠道健康</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 显富橄榄介绍模态框 -->
+  <div id="xianfuModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-50" id="xianfuModalOverlay"></div>
+    <div class="relative bg-white rounded-lg max-w-full w-full max-h-[80vh] overflow-y-auto mx-4 mt-10 mb-20">
+      <button id="closeXianfuModal" class="absolute top-3 right-3 text-gray-500">
+        <i class="fa fa-times"></i>
+      </button>
+      <div class="p-4 pt-6">
+        <h3 class="text-lg font-bold text-dark mb-3">显富橄榄介绍</h3>
+        <div class="space-y-3 text-sm">
+          <p class="text-gray-700">显富橄榄是合江本地专注于青果产业的专业主体，以 “合作社 + 基地 + 农户” 模式运营，拥有
+ 200 余亩生态种植基地，传承百年青果栽培技艺。基地内现存 80 年以上树龄的老果树 3 棵，其
+中百年以上树龄的珍贵老果树 2 棵，从种植源头保障青果品质。</p>
+          <p class="text-gray-700">我们深耕合江青果的品种改良与深加工，产出的青果钙含量达 226mg/100g，多酚类物质含量较
+普通青果高出 53%，果实肉质肥厚，入口回甘持久，保留合江青果的独特风味与营养优势。</p>
+          <p class="text-gray-700">通过 “合作社 + 基地 + 农户” 的联动模式，我们已带动当地 农户参与青果种植采摘，助力农户
+增收。所有青果产品均通过无农药认证，品质安全有保障，不仅畅销全国各省市，还出口至越南
+等海外市场，让合江青果走向更广阔的舞台。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理员功能模态框 -->
+  <div id="adminModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-50" id="adminModalOverlay"></div>
+    <div class="relative bg-white rounded-lg max-w-md w-full max-h-[80vh] overflow-y-auto mx-4 mt-10 mb-20">
+      <button id="closeAdminModal" class="absolute top-3 right-3 text-gray-500">
+        <i class="fa fa-times"></i>
+      </button>
+      <div class="p-4 pt-6">
+        <h3 class="text-lg font-bold mb-3" id="adminModalTitle">管理员操作</h3>
+        <div id="adminModalContent">
+          <!-- 管理员内容动态生成 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加载提示 -->
+  <div id="loadingToast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-3 py-1.5 rounded-lg z-50 text-xs hidden">
+    <i class="fa fa-circle-o-notch fa-spin mr-1"></i>加载中...
+  </div>
+
+  <script>
+    // 全局变量
+    let isAdmin = false;
+    let allRecipes = [
+      // 基础直接吃法
+      {
+        id: 1,
+        name: "鲜食合江青果",
+        category: "basic",
+        categoryName: "基础直接吃法",
+        ingredients: ["新鲜合江青果 6-8枚"],
+        steps: [
+          "将新鲜合江青果洗净",
+          "直接放入口中咀嚼",
+          "咽下汁液，果肉可嚼食或吐出"
+        ],
+        tips: "因果肉肥厚，酸涩度低于普通青果，回甘更快更持久。每日2-3枚缓解咽喉不适。",
+        benefits: "钙含量226mg/100g，维生素C23mg/100g，增强免疫力，缓解口干心烦。"
+      },
+      {
+        id: 13,
+        name: "拍裂拌盐糖（合江传统吃法）",
+        category: "basic",
+        categoryName: "基础直接吃法",
+        ingredients: ["新鲜合江青果 适量", "盐 少许", "糖 少许"],
+        steps: [
+          "将新鲜合江青果洗净",
+          "用刀背轻轻拍裂青果",
+          "根据个人口味撒上适量盐或糖",
+          "静置5分钟后即可食用"
+        ],
+        tips: "合江当地传统可加入少量本地花椒粉，更能激发青果的鲜香。",
+        benefits: "盐能激发鲜味，高纤维（4.2g/100g）促进肠道蠕动，适合儿童补钙。"
+      },
+      
+      // 腌制/蜜饯类
+      {
+        id: 2,
+        name: "合江甘草橄榄",
+        category: "pickled",
+        categoryName: "腌制/蜜饯类",
+        ingredients: ["合江青果 500克", "本地甘草 20克", "盐 10克", "冰糖 100克"],
+        steps: [
+          "青果洗净，用盐水浸泡2小时",
+          "晾干水分后放入玻璃罐",
+          "甘草煮水加入冰糖融化，放凉后倒入罐中",
+          "密封腌制1周即可食用"
+        ],
+        tips: "合江百年老坛工艺风味更佳，可保存6个月以上，是传统年货之一。",
+        benefits: "保留90%以上营养成分，缓解慢性咽炎，对老年人骨骼健康有益。"
+      },
+      {
+        id: 7,
+        name: "冰糖渍合江青果（即食润喉小食）",
+        category: "pickled",
+        categoryName: "腌制/蜜饯类",
+        ingredients: ["新鲜合江青果 500g", "黄冰糖 200g", "清水 100ml"],
+        steps: [
+          "合江青果洗净后彻底晾干水分，用牙签在表面扎10-15个小孔",
+          "锅中放黄冰糖和清水，小火煮至冰糖完全融化",
+          "放入青果，关火后搅拌均匀，静置至自然冷却",
+          "装入无油无水的玻璃罐，冷藏密封24小时即可即食"
+        ],
+        tips: "渍出的冰糖青果汁可兑水喝，酸甜解腻；冷藏保存可放1周。",
+        benefits: "合江青果的高钙经冰糖渍后更易吸收，适合儿童、老人日常补钙。"
+      },
+      
+      // 热食炖煮类
+      {
+        id: 3,
+        name: "合江青果陈皮瘦肉汤",
+        category: "stew",
+        categoryName: "热食炖煮类",
+        ingredients: ["合江青果 12枚", "陈皮 10克", "瘦肉 400克", "蜜枣 3枚", "生姜 2片"],
+        steps: [
+          "青果洗净拍裂，瘦肉切块焯水",
+          "陈皮泡软刮去白瓤",
+          "所有材料入瓦煲，武火煮沸转文火1小时",
+          "加盐调味即可"
+        ],
+        tips: "当地孕妇常用补钙食疗方，妇幼保健院推荐。",
+        benefits: "高钙与蛋白质理想搭配，健脾理气、化痰止咳。"
+      },
+      {
+        id: 9,
+        name: "合江青果雪梨银耳汤（秋冬润燥汤）",
+        category: "stew",
+        categoryName: "热食炖煮类",
+        ingredients: ["新鲜合江青果 5颗", "雪梨 1个", "干银耳 1小朵", "黄冰糖 30g", "清水 800ml"],
+        steps: [
+          "干银耳泡发撕小朵；青果拍裂；雪梨去皮去核切滚刀块",
+          "砂锅中放入所有材料，加清水没过食材2cm",
+          "大火烧开后转小火煮30分钟，加入冰糖煮至融化即可"
+        ],
+        tips: "喜欢软糯口感可延长银耳炖煮时间至40分钟。",
+        benefits: "缓解秋冬干燥引起的干咳、口干，适合女性、老人补充水分。"
+      },
+      {
+        id: 10,
+        name: "青果煮水（浓郁款）",
+        category: "stew",
+        categoryName: "热食炖煮类",
+        ingredients: ["新鲜合江青果 8颗", "清水 800ml", "生姜 2片（可选）", "冰糖 15g（可选）"],
+        steps: [
+          "合江青果洗净拍裂（保留果核）",
+          "锅中放入青果、姜片和清水，大火煮沸",
+          "转小火煮20分钟至青果果肉变软，汤汁呈浅黄绿色",
+          "加入冰糖搅拌至融化即可"
+        ],
+        tips: "煮过的青果可捞出嚼食，充分利用营养。",
+        benefits: "长时间炖煮使青果中的钙和多酚类物质充分溶出，吸收率提升40%。"
+      },
+      
+      // 饮品调饮类
+      {
+        id: 17,
+        name: "青果泡水（基础款）",
+        category: "drink",
+        categoryName: "饮品调饮类",
+        ingredients: ["新鲜合江青果 2-3颗", "常温或温水 500ml", "冰糖或蜂蜜 适量（可选）"],
+        steps: [
+          "将新鲜合江青果洗净，用刀轻轻拍裂（不必拍碎）",
+          "放入杯中或水壶，倒入常温或温水（水温不超过60℃最佳）",
+          "浸泡5-10分钟即可饮用，可反复加水至味道变淡",
+          "根据个人口味可加入少量冰糖或蜂蜜调味"
+        ],
+        tips: "带核泡水风味更浓郁，泡过的青果可直接食用；夏季可冷藏后饮用更爽口。",
+        benefits: "简单便捷的饮用方式，能保留85%以上的营养成分，适合日常补水同时补充钙质。"
+      },
+      {
+        id: 18,
+        name: "青果绿茶（清爽解腻款）",
+        category: "drink",
+        categoryName: "饮品调饮类",
+        ingredients: ["新鲜合江青果 2颗", "绿茶（龙井/碧螺春） 3g", "80℃热水 300ml", "蜂蜜 5g（可选）"],
+        steps: [
+          "青果洗净切片，绿茶用温水快速冲洗",
+          "杯中放入青果片和绿茶，注入80℃热水（避免高温破坏绿茶营养）",
+          "加盖焖泡3-5分钟，待茶汤呈浅绿色即可饮用",
+          "喜欢甜味可待水温降至40℃以下，加入蜂蜜调味"
+        ],
+        tips: "绿茶用量不宜过多，避免掩盖青果的回甘；可搭配糕点食用，解腻效果更佳。",
+        benefits: "青果多酚与绿茶茶多酚协同作用，抗氧化能力提升60%，适合餐后解腻、促进脂肪代谢。"
+      },
+      {
+        id: 6,
+        name: "合江青果蜂蜜水（晨起润喉款）",
+        category: "drink",
+        categoryName: "饮品调饮类",
+        ingredients: ["新鲜合江青果 3颗", "天然蜂蜜 1小勺", "35-40℃温水 300ml"],
+        steps: [
+          "合江青果洗净对半切开",
+          "放入杯中加温水浸泡5分钟",
+          "待水温降至40℃以下，加入蜂蜜搅拌均匀即可"
+        ],
+        tips: "泡过的青果可直接嚼食，摄入完整膳食纤维。",
+        benefits: "橄榄苦苷能快速缓解咽喉干燥，适合教师、主播等用嗓人群。"
+      },
+      
+      // 创意小食类
+      {
+        id: 22,
+        name: "合江青果酒",
+        category: "creative",
+        categoryName: "创意小食类",
+        ingredients: ["新鲜合江青果 1000克", "50-55度白酒 2000ml", "黄冰糖 500克"],
+        steps: [
+          "青果洗净晾干，表面划3-4道深痕",
+          "玻璃罐铺冰糖+青果+冰糖，倒入白酒淹没",
+          "密封避光保存，前1周每天放气1次",
+          "浸泡3个月后饮用，6个月风味最佳"
+        ],
+        tips: "当地称'三江佳酿'，用高粱酒浸泡风味最佳，每日饮用不超过50ml。",
+        benefits: "多酚类物质吸收提升30%，促进消化，冬季温饮可驱寒暖身。"
+      },
+      
+      // 用户推荐类
+      {
+        id: 30,
+        name: "青果蜜饯拌酸奶",
+        category: "user",
+        categoryName: "用户推荐类",
+        author: "美食家小李",
+        ingredients: ["自制青果蜜饯 3颗（切丁）", "原味酸奶 150g", "燕麦片 10g", "坚果碎 5g"],
+        steps: [
+          "将青果蜜饯切成小丁",
+          "酸奶倒入碗中，撒上青果丁",
+          "加入燕麦片和坚果碎轻轻搅拌",
+          "冷藏10分钟后食用口感更佳"
+        ],
+        tips: "青果蜜饯不要放太多，以免过甜；可根据季节添加当季水果丁。",
+        benefits: "青果的膳食纤维搭配酸奶的益生菌，有助于调节肠道健康。"
+      }
+    ];
+
+    // 收藏数据
+    let favorites = [];
+    try {
+      const storedFavorites = localStorage.getItem('favorites');
+      if (storedFavorites) favorites = JSON.parse(storedFavorites);
+    } catch (e) {
+      favorites = [];
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+    }
+
+    // DOM元素
+    const recipeGrid = document.getElementById('recipeGrid');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const recipeModal = document.getElementById('recipeModal');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeModal = document.getElementById('closeModal');
+    const recipeDetail = document.getElementById('recipeDetail');
+    const nutritionBtn = document.getElementById('nutritionBtn');
+    const nutritionModal = document.getElementById('nutritionModal');
+    const nutritionModalOverlay = document.getElementById('nutritionModalOverlay');
+    const closeNutritionModal = document.getElementById('closeNutritionModal');
+    const xianfuBtn = document.getElementById('xianfuBtn');
+    const xianfuModal = document.getElementById('xianfuModal');
+    const xianfuModalOverlay = document.getElementById('xianfuModalOverlay');
+    const closeXianfuModal = document.getElementById('closeXianfuModal');
+    
+    const favoritesBtn = document.getElementById('favoritesBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const loadingToast = document.getElementById('loadingToast');
+    const goToDouyinShop = document.getElementById('goToDouyinShop');
+    const recipeSearch = document.getElementById('recipeSearch');
+    const stewTips = document.getElementById('stewTips');
+    const userTips = document.getElementById('userTips');
+    
+    // 管理员功能元素
+    const adminPassword = document.getElementById('adminPassword');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminLoginArea = document.getElementById('adminLoginArea');
+    const adminFunctions = document.getElementById('adminFunctions');
+    const addRecipeBtn = document.getElementById('addRecipeBtn');
+    const refreshDataBtn = document.getElementById('refreshDataBtn');
+    const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+    const adminModal = document.getElementById('adminModal');
+    const adminModalOverlay = document.getElementById('adminModalOverlay');
+    const closeAdminModal = document.getElementById('closeAdminModal');
+    const adminModalTitle = document.getElementById('adminModalTitle');
+    const adminModalContent = document.getElementById('adminModalContent');
+
+    // 显示/隐藏加载提示
+    function showLoading() { loadingToast.classList.remove('hidden'); }
+    function hideLoading() { loadingToast.classList.add('hidden'); }
+
+    // 控制小贴士显示/隐藏
+    function toggleTips(category) {
+      if (category === 'stew') {
+        stewTips.classList.remove('hidden');
+      } else {
+        stewTips.classList.add('hidden');
+      }
+      
+      if (category === 'user') {
+        userTips.classList.remove('hidden');
+      } else {
+        userTips.classList.add('hidden');
+      }
+    }
+
+    // 渲染菜谱列表
+    function renderRecipes(currentCategory = 'all') {
+      showLoading();
+      toggleTips(currentCategory);
+      
+      setTimeout(() => {
+        recipeGrid.innerHTML = '';
+        
+        let displayRecipes = allRecipes;
+        if (currentCategory !== 'all' && currentCategory !== 'favorites') {
+          displayRecipes = allRecipes.filter(recipe => recipe.category === currentCategory);
+        } else if (currentCategory === 'favorites') {
+          displayRecipes = allRecipes.filter(recipe => favorites.includes(recipe.id));
+        }
+        
+        if (displayRecipes.length === 0) {
+          let emptyMsg = '';
+          if (currentCategory === 'user') {
+            emptyMsg = '暂无用户推荐的菜谱，敬请期待更多分享！';
+          } else if (currentCategory === 'favorites') {
+            emptyMsg = '您还没有收藏任何菜谱，点击心形图标添加收藏吧';
+          } else {
+            emptyMsg = '没有找到相关菜谱';
+          }
+          
+          recipeGrid.innerHTML = `
+            <div class="bg-white p-3 rounded-lg text-center text-gray-500 text-sm">
+              <i class="fa fa-search mr-1"></i>${emptyMsg}
+            </div>
+          `;
+          hideLoading();
+          return;
+        }
+        
+        displayRecipes.forEach(recipe => {
+          const isFavorite = favorites.includes(recipe.id);
+          const card = document.createElement('div');
+          card.className = 'bg-white p-3 rounded-lg shadow-sm border border-gray-100';
+          
+          // 管理员操作按钮
+          const adminActions = isAdmin ? `
+            <div class="flex space-x-1 ml-2">
+              <button class="edit-recipe-btn w-5 h-5 flex items-center justify-center text-blue-500 text-xs" data-id="${recipe.id}">
+                <i class="fa fa-pencil"></i>
+              </button>
+              <button class="delete-recipe-btn w-5 h-5 flex items-center justify-center text-red-500 text-xs" data-id="${recipe.id}">
+                <i class="fa fa-trash"></i>
+              </button>
+            </div>
+          ` : '';
+          
+          const authorInfo = recipe.category === 'user' ? 
+            `<div class="text-xs text-gray-500 mt-1 flex items-center">
+              <i class="fa fa-user-o mr-1 text-gray-400"></i>推荐人：${recipe.author || '匿名用户'}
+            </div>` : '';
+          
+          card.innerHTML = `
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold text-gray-800">${recipe.name}</h3>
+              <div class="flex">
+                <button class="favorite-btn w-6 h-6 flex items-center justify-center ${isFavorite ? 'text-red-500' : 'text-gray-400'}" data-id="${recipe.id}">
+                  <i class="fa ${isFavorite ? 'fa-heart' : 'fa-heart-o'} text-sm"></i>
+                </button>
+                ${adminActions}
+              </div>
+            </div>
+            <div class="text-xs text-gray-500 mb-2">
+              <span class="bg-green-50 px-2 py-0.5 rounded-full">${recipe.categoryName}</span>
+            </div>
+            <p class="text-sm text-gray-600 line-clamp-2 mb-2">${recipe.tips}</p>
+            <button class="view-recipe-btn w-full py-1.5 bg-green-50 text-green-700 rounded-md text-xs font-medium" data-id="${recipe.id}">
+              查看详情
+            </button>
+            ${authorInfo}
+          `;
+          recipeGrid.appendChild(card);
+          
+          // 收藏按钮事件
+          card.querySelector('.favorite-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const recipeId = parseInt(this.dataset.id);
+            toggleFavorite(recipeId, this);
+          });
+          
+          // 查看详情按钮事件
+          card.querySelector('.view-recipe-btn').addEventListener('click', function() {
+            const recipeId = parseInt(this.dataset.id);
+            showRecipeDetail(recipeId);
+          });
+          
+          // 管理员操作事件
+          if (isAdmin) {
+            card.querySelector('.edit-recipe-btn').addEventListener('click', function(e) {
+              e.stopPropagation();
+              const recipeId = parseInt(this.dataset.id);
+              showEditRecipeForm(recipeId);
+            });
+            
+            card.querySelector('.delete-recipe-btn').addEventListener('click', function(e) {
+              e.stopPropagation();
+              const recipeId = parseInt(this.dataset.id);
+              if (confirm('确定要删除这个菜谱吗？')) {
+                deleteRecipe(recipeId);
+              }
+            });
+          }
+        });
+        
+        hideLoading();
+      }, 200);
+    }
+
+    // 切换收藏状态
+    function toggleFavorite(recipeId, element) {
+      try {
+        const index = favorites.indexOf(recipeId);
+        if (index === -1) {
+          favorites.push(recipeId);
+          element.classList.remove('text-gray-400');
+          element.classList.add('text-red-500');
+          element.innerHTML = '<i class="fa fa-heart text-sm"></i>';
+          showToast('已添加到收藏');
+        } else {
+          favorites.splice(index, 1);
+          element.classList.remove('text-red-500');
+          element.classList.add('text-gray-400');
+          element.innerHTML = '<i class="fa fa-heart-o text-sm"></i>';
+          showToast('已取消收藏');
+        }
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        
+        if (document.querySelector('.category-btn.category-active')?.dataset.category === 'favorites') {
+          renderFavorites();
+        }
+      } catch (e) {
+        showToast('操作失败，请重试');
+      }
+    }
+
+    // 搜索功能
+    function initSearch() {
+      recipeSearch.addEventListener('input', function() {
+        const searchTerm = this.value.trim().toLowerCase();
+        const currentCategory = document.querySelector('.category-btn.category-active')?.dataset.category || 'all';
+        
+        if (!searchTerm) {
+          renderRecipes(currentCategory);
+          return;
+        }
+        
+        const filteredRecipes = allRecipes.filter(recipe => 
+          recipe.name.toLowerCase().includes(searchTerm) ||
+          recipe.ingredients.some(ing => ing.toLowerCase().includes(searchTerm)) ||
+          recipe.tips.toLowerCase().includes(searchTerm) ||
+          (recipe.author && recipe.author.toLowerCase().includes(searchTerm))
+        );
+        
+        let displayRecipes = filteredRecipes;
+        if (currentCategory !== 'all' && currentCategory !== 'favorites') {
+          displayRecipes = filteredRecipes.filter(recipe => recipe.category === currentCategory);
+        } else if (currentCategory === 'favorites') {
+          displayRecipes = filteredRecipes.filter(recipe => favorites.includes(recipe.id));
+        }
+        
+        showLoading();
+        setTimeout(() => {
+          recipeGrid.innerHTML = '';
+          
+          if (displayRecipes.length === 0) {
+            recipeGrid.innerHTML = `
+              <div class="bg-white p-3 rounded-lg text-center text-gray-500 text-sm">
+                <i class="fa fa-search mr-1"></i>没有找到与"${searchTerm}"相关的菜谱
+              </div>
+            `;
+            hideLoading();
+            return;
+          }
+          
+          displayRecipes.forEach(recipe => {
+            const isFavorite = favorites.includes(recipe.id);
+            const card = document.createElement('div');
+            card.className = 'bg-white p-3 rounded-lg shadow-sm border border-gray-100';
+            
+            const adminActions = isAdmin ? `
+              <div class="flex space-x-1 ml-2">
+                <button class="edit-recipe-btn w-5 h-5 flex items-center justify-center text-blue-500 text-xs" data-id="${recipe.id}">
+                  <i class="fa fa-pencil"></i>
+                </button>
+                <button class="delete-recipe-btn w-5 h-5 flex items-center justify-center text-red-500 text-xs" data-id="${recipe.id}">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
+            ` : '';
+            
+            const authorInfo = recipe.category === 'user' ? 
+              `<div class="text-xs text-gray-500 mt-1 flex items-center">
+                <i class="fa fa-user-o mr-1 text-gray-400"></i>推荐人：${recipe.author}
+              </div>` : '';
+            
+            card.innerHTML = `
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-semibold text-gray-800">${recipe.name}</h3>
+                <div class="flex">
+                  <button class="favorite-btn w-6 h-6 flex items-center justify-center ${isFavorite ? 'text-red-500' : 'text-gray-400'}" data-id="${recipe.id}">
+                    <i class="fa ${isFavorite ? 'fa-heart' : 'fa-heart-o'} text-sm"></i>
+                  </button>
+                  ${adminActions}
+                </div>
+              </div>
+              <div class="text-xs text-gray-500 mb-2">
+                <span class="bg-green-50 px-2 py-0.5 rounded-full">${recipe.categoryName}</span>
+              </div>
+              <p class="text-sm text-gray-600 line-clamp-2 mb-2">${recipe.tips}</p>
+              <button class="view-recipe-btn w-full py-1.5 bg-green-50 text-green-700 rounded-md text-xs font-medium" data-id="${recipe.id}">
+                查看详情
+              </button>
+              ${authorInfo}
+            `;
+            recipeGrid.appendChild(card);
+            
+            card.querySelector('.favorite-btn').addEventListener('click', function(e) {
+              e.stopPropagation();
+              const recipeId = parseInt(this.dataset.id);
+              toggleFavorite(recipeId, this);
+            });
+            
+            card.querySelector('.view-recipe-btn').addEventListener('click', function() {
+              const recipeId = parseInt(this.dataset.id);
+              showRecipeDetail(recipeId);
+            });
+            
+            if (isAdmin) {
+              card.querySelector('.edit-recipe-btn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const recipeId = parseInt(this.dataset.id);
+                showEditRecipeForm(recipeId);
+              });
+              
+              card.querySelector('.delete-recipe-btn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const recipeId = parseInt(this.dataset.id);
+                if (confirm('确定要删除这个菜谱吗？')) {
+                  deleteRecipe(recipeId);
+                }
+              });
+            }
+          });
+          
+          hideLoading();
+        }, 200);
+      });
+      
+      searchBtn.addEventListener('click', () => recipeSearch.focus());
+    }
+
+    // 显示菜谱详情
+    function showRecipeDetail(recipeId) {
+      showLoading();
+      setTimeout(() => {
+        const recipe = allRecipes.find(r => r.id === recipeId);
+        if (!recipe) {
+          hideLoading();
+          return;
+        }
+        
+        const isFavorite = favorites.includes(recipeId);
+        const authorInfo = recipe.category === 'user' ? 
+          `<div class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded inline-block mb-3">
+            推荐人：${recipe.author}
+          </div>` : '';
+        
+        // 管理员操作按钮
+        const adminActions = isAdmin ? `
+          <button id="detailEditBtn" class="admin-action-btn bg-blue-100 text-blue-800 mr-1" data-id="${recipeId}">
+            <i class="fa fa-pencil mr-1"></i>编辑
+          </button>
+          <button id="detailDeleteBtn" class="admin-action-btn bg-red-100 text-red-800" data-id="${recipeId}">
+            <i class="fa fa-trash mr-1"></i>删除
+          </button>
+        ` : '';
+        
+        recipeDetail.innerHTML = `
+          <h3 class="text-lg font-bold mb-3">${recipe.name}</h3>
+          <div class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded inline-block mb-3">
+            ${recipe.categoryName}
+          </div>
+          ${authorInfo}
+          
+          <div class="mb-3">
+            <h4 class="font-semibold text-green-700 text-sm mb-1">食材准备</h4>
+            <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+              ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+            </ul>
+          </div>
+          
+          <div class="mb-3">
+            <h4 class="font-semibold text-green-700 text-sm mb-1">烹饪步骤</h4>
+            <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-1">
+              ${recipe.steps.map(step => `<li>${step}</li>`).join('')}
+            </ol>
+          </div>
+          
+          <div class="mb-3">
+            <h4 class="font-semibold text-green-700 text-sm mb-1">小贴士</h4>
+            <p class="text-sm text-gray-700 bg-gray-50 p-2 rounded">${recipe.tips}</p>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold text-green-700 text-sm mb-1">具体功效</h4>
+            <p class="text-sm text-gray-700 bg-gray-50 p-2 rounded">${recipe.benefits}</p>
+          </div>
+          
+          <div class="mt-4 flex flex-wrap gap-2">
+            ${adminActions}
+            <button id="detailFavoriteBtn" class="flex-1 py-2 ${isFavorite ? 'bg-red-50 text-red-600' : 'bg-gray-50 text-gray-600'} rounded-md text-sm font-medium">
+              <i class="fa ${isFavorite ? 'fa-heart mr-1' : 'fa-heart-o mr-1'}"></i>
+              ${isFavorite ? '取消收藏' : '添加到收藏'}
+            </button>
+            <button id="detailCloseBtn" class="flex-1 py-2 bg-gray-50 text-gray-600 rounded-md text-sm font-medium">
+              <i class="fa fa-times mr-1"></i>
+              关闭
+            </button>
+          </div>
+        `;
+        
+        document.getElementById('detailFavoriteBtn').addEventListener('click', function() {
+          toggleFavorite(recipeId, this);
+          this.innerHTML = isFavorite ? 
+            '<i class="fa fa-heart-o mr-1"></i>添加到收藏' : 
+            '<i class="fa fa-heart mr-1"></i>取消收藏';
+          this.classList.toggle('bg-red-50');
+          this.classList.toggle('text-red-600');
+          this.classList.toggle('bg-gray-50');
+          this.classList.toggle('text-gray-600');
+        });
+        
+        document.getElementById('detailCloseBtn').addEventListener('click', function() {
+          recipeModal.classList.add('hidden');
+          document.body.style.overflow = 'auto';
+        });
+        
+        // 管理员操作事件
+        if (isAdmin) {
+          document.getElementById('detailEditBtn').addEventListener('click', function() {
+            const recipeId = parseInt(this.dataset.id);
+            recipeModal.classList.add('hidden');
+            showEditRecipeForm(recipeId);
+          });
+          
+          document.getElementById('detailDeleteBtn').addEventListener('click', function() {
+            const recipeId = parseInt(this.dataset.id);
+            if (confirm('确定要删除这个菜谱吗？')) {
+              recipeModal.classList.add('hidden');
+              deleteRecipe(recipeId);
+            }
+          });
+        }
+        
+        recipeModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        hideLoading();
+      }, 200);
+    }
+
+    // 管理员功能 - 登录验证
+    function initAdminFunctions() {
+      // 简单密码验证
+      adminLoginBtn.addEventListener('click', function() {
+        const password = adminPassword.value.trim();
+        if (password === 'qiuyijian755603643') { 
+          isAdmin = true;
+          adminLoginArea.classList.add('hidden');
+          adminFunctions.classList.remove('hidden');
+          showToast('管理员登录成功');
+          renderRecipes(document.querySelector('.category-btn.category-active')?.dataset.category || 'all');
+        } else {
+          showToast('验证失败');
+        }
+        adminPassword.value = '';
+      });
+      
+      // 退出登录
+      adminLogoutBtn.addEventListener('click', function() {
+        isAdmin = false;
+        adminLoginArea.classList.remove('hidden');
+        adminFunctions.classList.add('hidden');
+        showToast('已退出管理员模式');
+        renderRecipes(document.querySelector('.category-btn.category-active')?.dataset.category || 'all');
+      });
+      
+      // 刷新数据
+      refreshDataBtn.addEventListener('click', function() {
+        showLoading();
+        setTimeout(() => {
+          renderRecipes(document.querySelector('.category-btn.category-active')?.dataset.category || 'all');
+          showToast('数据已刷新');
+        }, 800);
+      });
+      
+      // 添加菜谱
+      addRecipeBtn.addEventListener('click', function() {
+        showAddRecipeForm();
+      });
+      
+      // 关闭管理员模态框
+      closeAdminModal.addEventListener('click', function() {
+        adminModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      adminModalOverlay.addEventListener('click', function() {
+        adminModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+    }
+
+    // 显示添加菜谱表单
+    function showAddRecipeForm() {
+      adminModalTitle.textContent = '添加新菜谱';
+      adminModalContent.innerHTML = `
+        <form id="addRecipeForm" class="space-y-2 text-sm">
+          <div>
+            <label class="block text-gray-700 mb-1">菜谱名称*</label>
+            <input type="text" name="name" required class="w-full px-2 py-1 border rounded text-sm">
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">所属分类*</label>
+            <select name="category" required class="w-full px-2 py-1 border rounded text-sm">
+              <option value="basic">基础直接吃法</option>
+              <option value="pickled">腌制/蜜饯类</option>
+              <option value="stew">热食炖煮类</option>
+              <option value="drink">饮品调饮类</option>
+              <option value="creative">创意小食类</option>
+              <option value="user">用户推荐类</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">推荐人（仅用户推荐类需要）</label>
+            <input type="text" name="author" class="w-full px-2 py-1 border rounded text-sm">
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">食材（每行一项）*</label>
+            <textarea name="ingredients" required rows="3" class="w-full px-2 py-1 border rounded text-sm" placeholder="例如：新鲜合江青果 5颗&#10;清水 500ml"></textarea>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">步骤（每行一项）*</label>
+            <textarea name="steps" required rows="4" class="w-full px-2 py-1 border rounded text-sm" placeholder="例如：青果洗净拍裂&#10;加入清水煮沸"></textarea>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">小贴士*</label>
+            <textarea name="tips" required rows="2" class="w-full px-2 py-1 border rounded text-sm"></textarea>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">具体功效*</label>
+            <textarea name="benefits" required rows="2" class="w-full px-2 py-1 border rounded text-sm"></textarea>
+          </div>
+          
+          <div class="flex space-x-2 mt-3">
+            <button type="submit" class="flex-1 py-2 bg-green-100 text-green-800 rounded text-sm">保存菜谱</button>
+            <button type="button" id="cancelAddBtn" class="flex-1 py-2 bg-gray-100 text-gray-800 rounded text-sm">取消</button>
+          </div>
+        </form>
+      `;
+      
+      document.getElementById('addRecipeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const newRecipe = {
+          id: Date.now(),
+          name: formData.get('name'),
+          category: formData.get('category'),
+          categoryName: getCategoryName(formData.get('category')),
+          ingredients: formData.get('ingredients').split('\n').filter(item => item.trim()),
+          steps: formData.get('steps').split('\n').filter(item => item.trim()),
+          tips: formData.get('tips'),
+          benefits: formData.get('benefits')
+        };
+        
+        if (newRecipe.category === 'user') {
+          newRecipe.author = formData.get('author') || '匿名用户';
+        }
+        
+        allRecipes.push(newRecipe);
+        adminModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        renderRecipes(newRecipe.category);
+        showToast('菜谱添加成功');
+      });
+      
+      document.getElementById('cancelAddBtn').addEventListener('click', function() {
+        adminModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      adminModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // 显示编辑菜谱表单
+    function showEditRecipeForm(recipeId) {
+      const recipe = allRecipes.find(r => r.id === recipeId);
+      if (!recipe) return;
+      
+      adminModalTitle.textContent = '编辑菜谱';
+      adminModalContent.innerHTML = `
+        <form id="editRecipeForm" class="space-y-2 text-sm">
+          <input type="hidden" name="id" value="${recipe.id}">
+          
+          <div>
+            <label class="block text-gray-700 mb-1">菜谱名称*</label>
+            <input type="text" name="name" required value="${recipe.name}" class="w-full px-2 py-1 border rounded text-sm">
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">所属分类*</label>
+            <select name="category" required class="w-full px-2 py-1 border rounded text-sm">
+              <option value="basic" ${recipe.category === 'basic' ? 'selected' : ''}>基础直接吃法</option>
+              <option value="pickled" ${recipe.category === 'pickled' ? 'selected' : ''}>腌制/蜜饯类</option>
+              <option value="stew" ${recipe.category === 'stew' ? 'selected' : ''}>热食炖煮类</option>
+              <option value="drink" ${recipe.category === 'drink' ? 'selected' : ''}>饮品调饮类</option>
+              <option value="creative" ${recipe.category === 'creative' ? 'selected' : ''}>创意小食类</option>
+              <option value="user" ${recipe.category === 'user' ? 'selected' : ''}>用户推荐类</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">推荐人（仅用户推荐类需要）</label>
+            <input type="text" name="author" value="${recipe.author || ''}" class="w-full px-2 py-1 border rounded text-sm">
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">食材（每行一项）*</label>
+            <textarea name="ingredients" required rows="3" class="w-full px-2 py-1 border rounded text-sm">${recipe.ingredients.join('\n')}</textarea>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">步骤（每行一项）*</label>
+            <textarea name="steps" required rows="4" class="w-full px-2 py-1 border rounded text-sm">${recipe.steps.join('\n')}</textarea>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">小贴士*</label>
+            <textarea name="tips" required rows="2" class="w-full px-2 py-1 border rounded text-sm">${recipe.tips}</textarea>
+          </div>
+          
+          <div>
+            <label class="block text-gray-700 mb-1">具体功效*</label>
+            <textarea name="benefits" required rows="2" class="w-full px-2 py-1 border rounded text-sm">${recipe.benefits}</textarea>
+          </div>
+          
+          <div class="flex space-x-2 mt-3">
+            <button type="submit" class="flex-1 py-2 bg-green-100 text-green-800 rounded text-sm">保存修改</button>
+            <button type="button" id="cancelEditBtn" class="flex-1 py-2 bg-gray-100 text-gray-800 rounded text-sm">取消</button>
+          </div>
+        </form>
+      `;
+      
+      document.getElementById('editRecipeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const recipeId = parseInt(formData.get('id'));
+        const index = allRecipes.findIndex(r => r.id === recipeId);
+        
+        if (index !== -1) {
+          allRecipes[index] = {
+            ...allRecipes[index],
+            name: formData.get('name'),
+            category: formData.get('category'),
+            categoryName: getCategoryName(formData.get('category')),
+            ingredients: formData.get('ingredients').split('\n').filter(item => item.trim()),
+            steps: formData.get('steps').split('\n').filter(item => item.trim()),
+            tips: formData.get('tips'),
+            benefits: formData.get('benefits')
+          };
+          
+          if (allRecipes[index].category === 'user') {
+            allRecipes[index].author = formData.get('author') || '匿名用户';
+          } else {
+            delete allRecipes[index].author;
+          }
+          
+          adminModal.classList.add('hidden');
+          document.body.style.overflow = 'auto';
+          renderRecipes(allRecipes[index].category);
+          showToast('菜谱修改成功');
+        }
+      });
+      
+      document.getElementById('cancelEditBtn').addEventListener('click', function() {
+        adminModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      adminModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // 删除菜谱
+    function deleteRecipe(recipeId) {
+      const index = allRecipes.findIndex(r => r.id === recipeId);
+      if (index !== -1) {
+        const category = allRecipes[index].category;
+        allRecipes.splice(index, 1);
+        
+        const favIndex = favorites.indexOf(recipeId);
+        if (favIndex !== -1) {
+          favorites.splice(favIndex, 1);
+          localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+        
+        renderRecipes(category);
+        showToast('菜谱已删除');
+      }
+    }
+
+    // 获取分类名称
+    function getCategoryName(category) {
+      const categories = {
+        'basic': '基础直接吃法',
+        'pickled': '腌制/蜜饯类',
+        'stew': '热食炖煮类',
+        'drink': '饮品调饮类',
+        'creative': '创意小食类',
+        'user': '用户推荐类'
+      };
+      return categories[category] || '其他';
+    }
+
+    // 显示收藏的菜谱
+    function renderFavorites() {
+      renderRecipes('favorites');
+      
+      categoryBtns.forEach(btn => btn.classList.remove('category-active'));
+      let favoritesBtn = document.querySelector('[data-category="favorites"]');
+      if (!favoritesBtn) {
+        favoritesBtn = document.createElement('button');
+        favoritesBtn.className = 'category-btn category-active whitespace-nowrap px-3 py-1.5 text-xs font-medium';
+        favoritesBtn.dataset.category = 'favorites';
+        favoritesBtn.textContent = '我的收藏';
+        document.querySelector('.flex.overflow-x-auto').appendChild(favoritesBtn);
+        favoritesBtn.addEventListener('click', () => renderRecipes('favorites'));
+      } else {
+        favoritesBtn.classList.add('category-active');
+      }
+    }
+
+    // 过滤菜谱
+    function filterRecipes(category) {
+      showLoading();
+      setTimeout(() => {
+        renderRecipes(category);
+        hideLoading();
+      }, 150);
+    }
+
+    // 显示提示
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-3 py-1.5 rounded-lg z-50 text-xs';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-500');
+        setTimeout(() => document.body.removeChild(toast), 500);
+      }, 1500);
+    }
+
+    // 初始化
+    function init() {
+      initSearch();
+      initAdminFunctions();
+      renderRecipes();
+      
+      // 显富橄榄介绍模态框控制
+      xianfuBtn.addEventListener('click', () => {
+        xianfuModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      closeXianfuModal.addEventListener('click', () => {
+        xianfuModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      xianfuModalOverlay.addEventListener('click', () => {
+        xianfuModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // 分类按钮事件
+      categoryBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const category = this.dataset.category;
+          categoryBtns.forEach(b => b.classList.remove('category-active'));
+          this.classList.add('category-active');
+          filterRecipes(category);
+        });
+      });
+      
+      // 关闭模态框
+      closeModal.addEventListener('click', () => {
+        recipeModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      modalOverlay.addEventListener('click', () => {
+        recipeModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // 营养模态框
+      nutritionBtn.addEventListener('click', () => {
+        nutritionModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      closeNutritionModal.addEventListener('click', () => {
+        nutritionModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      nutritionModalOverlay.addEventListener('click', () => {
+        nutritionModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // 底部导航
+      homeBtn.addEventListener('click', () => {
+        [homeBtn, favoritesBtn, searchBtn].forEach(btn => {
+          btn.classList.remove('text-secondary');
+          btn.classList.add('text-gray-500');
+        });
+        homeBtn.classList.add('text-secondary');
+        categoryBtns.forEach(btn => btn.classList.toggle('category-active', btn.dataset.category === 'all'));
+        renderRecipes('all');
+      });
+      
+      favoritesBtn.addEventListener('click', () => {
+        [homeBtn, favoritesBtn, searchBtn].forEach(btn => {
+          btn.classList.remove('text-secondary');
+          btn.classList.add('text-gray-500');
+        });
+        favoritesBtn.classList.add('text-secondary');
+        renderFavorites();
+      });
+      
+      goToDouyinShop.addEventListener('click', () => showToast('正在跳转选购页面...'));
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body></html>
